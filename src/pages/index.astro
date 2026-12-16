@@ -1,0 +1,343 @@
+---
+import "@fontsource-variable/piazzolla/wght.css";
+import "@fontsource-variable/onest/wght.css";
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+
+const TEL = "tel:+380677230008";
+const VIBER = "viber://chat?number=%2B380677230008";
+const MAP = "https://maps.app.goo.gl/TcU6aZi7ngPM2dQ39";
+const PHONE_TEXT = "+38 (067) 723-00-08";
+const SOON = "Розділ у розробці";
+
+const nav = [
+  { href: "#first-steps", label: "Перші кроки" },
+  { href: "#help", label: "Послуги" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#documents", label: "Документи" },
+  { href: "#contacts", label: "Контакти" },
+];
+
+const help = [
+  { t: "Похорон у Києві", d: "Повна організація похорону за традиціями будь-якої конфесії. Працюємо з усіма моргами та кладовищами Києва." },
+  { t: "Кремація", d: "Кремація тіла і, за потреби, міжнародне перевезення праху. Мінімальна вартість — від 5 000 грн." },
+  { t: "Агент приїде до вас", d: "Ритуальний агент приїде на місце, допоможе з організацією, документами й одягом для померлого." },
+  { t: "Перевезення з іншого міста чи з-за кордону", d: "Перевезення тіла по Києву та Україні, вантаж 200 і репатріація." },
+  { t: "Документи", d: "Оформлення документів для похорону входить у кожен пакет." },
+  { t: "Поминальний обід", d: "Організуємо поминальний обід після прощання." },
+];
+
+const packages = [
+  {
+    id: "standard", name: "Стандартний", price: "19 000",
+    items: ["консультація по телефону", "виїзд агента додому", "перевезення тіла в морг", "похоронна бригада", "труна, оббита тканиною", "похоронне покривало або саван", "подушка в труну", "церковний похоронний набір", "хрест на могилу", "вінок зі штучних квітів (1 шт.)", "катафалк (15–18 посадкових місць)", "ритуальна бригада", "оформлення необхідних документів"],
+    out: "послуги моргу",
+  },
+  {
+    id: "premium", name: "Преміальний", price: "25 000",
+    items: ["безкоштовна консультація по телефону", "виїзд ритуального агента додому", "перевезення тіла в морг", "послуги моргу", "похоронна бригада (4 людини)", "труна комбінована", "постіль, подушка в труну", "церковне покривало", "церковний похоронний набір", "хрест на могилу", "траурний вінок зі штучних квітів (2 шт.)", "катафалк (15–17 посадкових місць)", "оформлення повного пакета документів"],
+    out: null,
+  },
+  {
+    id: "elite", name: "Елітний", price: "30 000",
+    items: ["безкоштовна консультація по телефону", "виїзд ритуального агента додому", "перевезення тіла в морг", "послуги моргу", "похоронна бригада (4 людини)", "труна дерев’яна лакована", "постіль, подушка, атласне покривало", "ритуальні рушники (2 шт.)", "церковний похоронний набір", "хрест на могилу з табличкою", "траурний вінок зі штучних квітів (4 шт.)", "автокатафалк (15–17 посадкових місць)", "оформлення повного пакета документів", "священник", "розпорядник похорону"],
+    out: null,
+  },
+];
+
+const docs = [
+  { id: "doc-burial", q: "Які документи потрібні для поховання?", a: ["довідка про смерть із зазначенням її причини;", "паспорт людини, яка організовує похорон."] },
+  { id: "doc-morgue", q: "Які документи потрібні, щоб отримати тіло з моргу?", a: ["офіційне свідоцтво про смерть з гербовою печаткою."] },
+  { id: "doc-cremation", q: "Які документи потрібні для кремації?", a: ["офіційне свідоцтво про смерть."] },
+];
+
+const ld = [
+  {
+    "@context": "https://schema.org", "@type": "FuneralHome", name: "Київгорритуал",
+    telephone: "+380677230008",
+    address: { "@type": "PostalAddress", streetAddress: "вул. Кропивницького, 18", addressLocality: "Київ", addressCountry: "UA" },
+    openingHours: "Mo-Su 00:00-23:59", areaServed: "Київ",
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: docs.map((d) => ({ "@type": "Question", name: d.q, acceptedAnswer: { "@type": "Answer", text: d.a.join(" ") } })),
+  },
+];
+---
+<Base
+  lang="uk"
+  title="Ритуальні послуги Київ 24/7 — Київгорритуал"
+  description="Організація похорону і кремація в Києві цілодобово. Пакети від 19 000 грн, похорон від 14 800 грн, кремація від 5 000 грн. Агент приїде до вас. Дзвоніть."
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#0F1640" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="site-header" slot="header" data-rec="R-002,R-004">
+    <div class="container site-header__row">
+      <a class="brand" href="#top" aria-label="Київгорритуал — на початок сторінки">
+        <img src="/logo.svg" width="1112" height="1089" alt="" class="brand__logo" />
+        <span class="brand__name" data-rec="R-009">Київгорритуал</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Розділи сторінки">
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-phone" href={TEL}><span class="header-phone__dot" aria-hidden="true"></span>{PHONE_TEXT}</a>
+        <a class="btn btn--ghost-dark btn--sm header-viber" href={VIBER}><Icon name="message" size={18} />Viber</a>
+        <a class="icon-btn header-call" href={TEL} aria-label={`Зателефонувати ${PHONE_TEXT}`}><Icon name="phone" /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Меню</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Розділи сторінки (мобільне меню)">
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <div class="mobile-menu__actions">
+        <a class="btn btn--light" href={TEL}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--ghost-dark" href={VIBER}><Icon name="message" />Написати у Viber</a>
+        <p class="mobile-menu__note">Цілодобово, 24/7 · {PHONE_TEXT}</p>
+      </div>
+    </div>
+  </header>
+
+  <Section id="hero" class="step step--night hero" rec="R-001,G-R004,M-R004" label="Головне">
+    <div class="container hero__grid">
+      <div class="hero__main">
+        <h1 class="hero__h1">Ритуальні послуги в Києві — візьмемо організацію на себе</h1>
+        <p class="hero__lead">Ритуальний агент приїде, допоможе з документами й усією організацією. Консультація безкоштовна.</p>
+        <a class="bignum" href={TEL} aria-label={`Відповідаємо цілодобово, 24/7. Зателефонувати ${PHONE_TEXT}`}>
+          <span class="hero__open"><span class="pulse" aria-hidden="true"></span>Відповідаємо цілодобово · 24/7</span>
+          <span class="bignum__cc">+38</span>
+          <span class="bignum__n">067 723 00 08</span>
+        </a>
+        <div class="cta-pair">
+          <a class="btn btn--light" href={TEL}><Icon name="phone" />Зателефонувати</a>
+          <a class="btn btn--ghost-dark" href={VIBER}><Icon name="message" />Написати у Viber</a>
+        </div>
+        <p class="hero__hint">Якщо терміново — краще зателефонуйте.</p>
+        <a class="quiet-link hero__next" href="#first-steps">Що робити зараз <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="hero__facts" aria-label="Коротко про нас">
+        <li><span class="hero__facts-k">Офіс</span>м. Київ, вул. Кропивницького, 18</li>
+        <li><span class="hero__facts-k">Працюємо</span>з усіма моргами та кладовищами Києва</li>
+        <li><span class="hero__facts-k">Традиції</span>похорон за обрядом будь-якої конфесії</li>
+      </ul>
+    </div>
+    <div class="container"><div class="horizon" data-reveal style="--h-w:18%"></div></div>
+  </Section>
+
+  <Section id="first-steps" class="step step--predawn" rec="R-003" label="Що робити зараз">
+    <div class="container split">
+      <div class="split__head">
+        <h2 class="h2">Що робити зараз</h2>
+        <p class="muted">Три кроки, якщо близька людина померла вдома.</p>
+      </div>
+      <div class="split__body">
+        <ol class="steps">
+          <li class="step-item">
+            <h3 class="step-item__word">Перше</h3>
+            <p>Викличте швидку допомогу або сімейного лікаря — він видасть довідку про констатацію смерті.</p>
+          </li>
+          <li class="step-item">
+            <h3 class="step-item__word">Друге</h3>
+            <p>Зателефонуйте нам: <a class="inline-tel" href={TEL}>{PHONE_TEXT}</a>. Консультація безкоштовна, ритуальний агент приїде до вас.</p>
+          </li>
+          <li class="step-item step-item--warn">
+            <h3 class="step-item__word">Третє</h3>
+            <p>Не пускайте в дім сторонніх і не починайте розмов з незнайомими людьми: чужим горем часто користуються шахраї.</p>
+          </li>
+        </ol>
+        <div class="cta-pair cta-pair--end">
+          <a class="btn btn--light" href={TEL}><Icon name="phone" />Зателефонувати агенту</a>
+        </div>
+      </div>
+    </div>
+    <div class="container"><div class="horizon" data-reveal style="--h-w:34%"></div></div>
+  </Section>
+
+  <Section id="help" class="step step--dawn" rec="R-004" label="Чим допоможемо">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2">Чим допоможемо</h2>
+        <p class="muted">Беремо на себе все, що треба зробити в ці дні — від першого дзвінка до поминального обіду.</p>
+      </div>
+      <ul class="situations">
+        {help.map((h) => (
+          <li class="situation">
+            <h3 class="situation__t">{h.t}</h3>
+            <p class="situation__d">{h.d}</p>
+            <FutureLink note={SOON} class="fl">Детальніше</FutureLink>
+          </li>
+        ))}
+      </ul>
+      <p class="situations__more">
+        <span>Ще:</span>
+        <FutureLink note={SOON} class="fl">ритуальні товари</FutureLink>
+        <FutureLink note={SOON} class="fl">VIP-похорони</FutureLink>
+        <FutureLink note={SOON} class="fl">послуги для тварин</FutureLink>
+      </p>
+    </div>
+    <div class="container"><div class="horizon horizon--light" data-reveal style="--h-w:50%"></div></div>
+  </Section>
+
+  <Section id="prices" class="step step--morning" rec="R-005" label="Ціни">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2">Скільки це коштує</h2>
+        <p class="muted">Ціни відкриті. Можна обрати пакет або скласти власний перелік послуг — порахуємо телефоном.</p>
+      </div>
+      <dl class="minimums">
+        <div class="minimum"><dt>Похорон на кладовищі Києва</dt><dd><span class="from">від</span> 14 800 <span class="cur">грн</span></dd></div>
+        <div class="minimum"><dt>Кремація</dt><dd><span class="from">від</span> 5 000 <span class="cur">грн</span></dd></div>
+      </dl>
+
+      <div class="packages">
+        {packages.map((p) => (
+          <article class="pkg" data-pkg>
+            <header class="pkg__head">
+              <h3 class="pkg__name">{p.name}</h3>
+              <p class="pkg__price">{p.price} <span class="cur">грн</span></p>
+            </header>
+            <button class="pkg__toggle" type="button" aria-expanded="false" aria-controls={`pkg-${p.id}`}>
+              <span>Що входить</span><Icon name="chevron" size={20} />
+            </button>
+            <div class="pkg__body" id={`pkg-${p.id}`}>
+              <ul class="pkg__list">{p.items.map((i) => <li>{i}</li>)}</ul>
+              <p class="pkg__out">{p.out ? <>Не входить: <strong>{p.out}</strong></> : <>Послуги моргу входять у вартість</>}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="price-notes">
+        <p>Ціна може бути вищою залежно від якості обраних ритуальних атрибутів.</p>
+        <p class="price-notes__war">Сім’ям, що постраждали внаслідок воєнних дій, — знижки.</p>
+      </div>
+      <div class="cta-pair">
+        <a class="btn btn--night" href={TEL}><Icon name="phone" />Обговорити пакет</a>
+        <a class="btn btn--ghost-light" href={VIBER}><Icon name="message" />Написати у Viber</a>
+        <FutureLink note={SOON} class="fl fl--ink">Усі ціни</FutureLink>
+      </div>
+    </div>
+    <div class="container"><div class="horizon horizon--light" data-reveal style="--h-w:66%"></div></div>
+  </Section>
+
+  <Section id="documents" class="step step--soft" rec="R-006" label="Документи">
+    <div class="container split">
+      <div class="split__head">
+        <h2 class="h2">Які документи потрібні</h2>
+        <p class="muted">Оформлення документів входить у кожен пакет — агент допоможе з усім.</p>
+        <FutureLink note={SOON} class="fl fl--ink">Детальніше про документи</FutureLink>
+      </div>
+      <div class="split__body">
+        <div class="faq">
+          {docs.map((d) => (
+            <div class="faq__item" data-acc>
+              <h3 class="faq__q">
+                <button type="button" aria-expanded="false" aria-controls={d.id}>
+                  <span>{d.q}</span><Icon name="chevron" size={20} />
+                </button>
+              </h3>
+              <div class="faq__a" id={d.id}>
+                <ul>{d.a.map((x) => <li>{x}</li>)}</ul>
+                <a class="quiet-link quiet-link--ink" href={TEL}>Уточнити телефоном</a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="cta-pair cta-pair--end">
+          <a class="btn btn--night" href={TEL}><Icon name="phone" />Допоможемо оформити</a>
+        </div>
+      </div>
+    </div>
+    <div class="container"><div class="horizon horizon--light" data-reveal style="--h-w:84%"></div></div>
+  </Section>
+
+  <Section id="contacts" class="step step--day" rec="R-007" label="Контакти">
+    <div class="container contacts">
+      <div class="contacts__main">
+        <h2 class="h2">Контакти</h2>
+        <p class="contacts__open"><span class="pulse pulse--ink" aria-hidden="true"></span>Цілодобово, без вихідних · 24/7</p>
+        <a class="bignum bignum--ink" href={TEL} aria-label={`Зателефонувати ${PHONE_TEXT}`}>
+          <span class="bignum__cc">+38</span>
+          <span class="bignum__n">067 723 00 08</span>
+        </a>
+        <div class="cta-pair">
+          <a class="btn btn--night" href={TEL}><Icon name="phone" />Зателефонувати</a>
+          <a class="btn btn--ghost-light" href={VIBER}><Icon name="message" />Написати у Viber</a>
+        </div>
+      </div>
+      <div class="contacts__side">
+        <a class="address" href={MAP} target="_blank" rel="noopener">
+          <Icon name="pin" />
+          <span><strong>м. Київ, вул. Кропивницького, 18</strong><span class="address__map">Відкрити на карті</span></span>
+        </a>
+        <ul class="facts">
+          <li><span class="facts__big">15 років</span> допомагаємо киянам</li>
+          <li><span class="facts__big">10 %</span> прибутку — на потреби ЗСУ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container"><div class="horizon horizon--light horizon--full" data-reveal style="--h-w:100%"></div></div>
+  </Section>
+
+  <footer class="site-footer" slot="footer" data-rec="R-009">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__name">Київгорритуал</p>
+        <p class="muted">Ритуальні послуги в Києві, 24/7</p>
+      </div>
+      <ul class="site-footer__list">
+        <li><a href={TEL}>{PHONE_TEXT}</a></li>
+        <li><a href={VIBER}>Viber</a></li>
+        <li><a href={MAP} target="_blank" rel="noopener">вул. Кропивницького, 18</a></li>
+      </ul>
+      <ul class="site-footer__list">
+        <li><FutureLink note={SOON} class="fl fl--ink">Про компанію</FutureLink></li>
+        <li><FutureLink note={SOON} class="fl fl--ink">Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={SOON} class="fl fl--ink">RU</FutureLink></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="action-bar" data-rec="R-002">
+    <a class="btn btn--light" href={TEL}><Icon name="phone" />Зателефонувати</a>
+    <a class="btn btn--ghost-dark" href={VIBER}><Icon name="message" />Viber</a>
+  </div>
+
+  <script>
+    // Mobile menu
+    const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    const setMenu = (open: boolean) => {
+      if (!btn || !menu) return;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Закрити" : "Меню";
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+    btn?.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
+    menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { setMenu(false); btn.focus(); } });
+    window.matchMedia("(min-width: 960px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
+
+    // Disclosures: documents and packages (content stays open without JS)
+    const wire = (root: Element, button: HTMLButtonElement | null) => {
+      if (!button) return;
+      root.classList.add("is-collapsible");
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        root.classList.toggle("is-open", open);
+      });
+    };
+    document.querySelectorAll("[data-acc]").forEach((el) => wire(el, el.querySelector("button")));
+    document.querySelectorAll("[data-pkg]").forEach((el) => wire(el, el.querySelector<HTMLButtonElement>(".pkg__toggle")));
+  </script>
+</Base>

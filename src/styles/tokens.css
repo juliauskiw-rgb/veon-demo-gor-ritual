@@ -1,0 +1,61 @@
+/* Hallmark · shape: stepped-sections · genre: modern-minimal · theme: custom · job: hire · idea: "Від ночі до ранку: сторінка світлішає крок за кроком — з кожним блоком людині стає ясніше, і контакти зустрічають її при ранковому світлі" · vibe: "спокійно, ясно, по-людськи, без пафосу"
+ * paper: #0F1640 → #FFFFFF steps · accent: #F2C98F · display: Piazzolla · body: Onest · hero: номер телефону як заголовок на нічному синьому, 24/7, H1-рядок, дві рівні дії · nav: sticky night bar, 5 anchors + phone + Viber; mobile «Меню» + bottom call/Viber bar · footer: light day footer with name, contacts, service links · imagery: none · signature: сторінка світлішає від ночі до ранку, а номер телефону набрано як заголовок
+ * axes: mid/roman-serif/warm · surface: absolute · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P (no photos), carried by type scale, stepped backgrounds and the growing horizon line */
+/* Hallmark · waive 7b · concept.md §5 Look and veon-concept colors list #FFFFFF as the «день» step · the idea ends in full daylight; the only pure white is the final step, contacts and footer, plus white text on the night button */
+/* Client design tokens from design/concept.md (veon-concept). One token system only. */
+:root {
+  /* Steps of light: night → day */
+  --bg-night: #0F1640;
+  --bg-predawn: #1B2350;
+  --bg-dawn: #DDE2EC;
+  --bg-morning: #EBEEF3;
+  --bg-soft: #F4F5F8;
+  --bg-day: #FFFFFF;
+
+  --ink: #141A3A;
+  --ink-muted: #4A5272;
+  --on-dark: #F3F1EC;
+  --on-dark-muted: #B9BED4;
+
+  --first-light: #F2C98F;
+  --accent-ink: #8A5A24;
+  --primary: #0F1640;
+  --on-primary: #FFFFFF;
+
+  /* Base names used by global.css */
+  --color-bg: var(--bg-day);
+  --color-text: var(--ink);
+  --color-accent: var(--first-light);
+
+  --line-dark: color-mix(in srgb, var(--on-dark) 16%, transparent);
+  --line-light: color-mix(in srgb, var(--ink) 14%, transparent);
+  --shadow-bar: 0 -6px 24px color-mix(in srgb, var(--bg-night) 22%, transparent);
+
+  --font-display: "Piazzolla Variable", "Piazzolla", Georgia, "Times New Roman", serif;
+  --font-body: "Onest Variable", "Onest", system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* Type scale ×1.25 from 17/18 */
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.375rem;
+  --fs-lg: 1.75rem;
+  --fs-xl: clamp(2.25rem, 1.6rem + 2.2vw, 2.75rem);
+  --fs-num: clamp(2.5rem, 1rem + 7vw, 6rem);
+
+  --radius: 10px;
+  --btn-h: 56px;
+  --header-h: 64px;
+  --bar-h: 72px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 700ms;
+  --dur-fast: 180ms;
+
+  --space: clamp(1.25rem, 0.9rem + 1vw, 1.5rem);
+  --section-y: clamp(4rem, 2.5rem + 5vw, 8rem);
+  --container: 1200px;
+}
+@media (min-width: 960px) {
+  :root { --fs-base: 1.125rem; --btn-h: 48px; --header-h: 72px; }
+}
