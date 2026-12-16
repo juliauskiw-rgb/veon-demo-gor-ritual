@@ -74,14 +74,14 @@ const ld = [
 >
   <Fragment slot="head">
     <meta name="theme-color" content="#0F1640" />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}logo.svg`} type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </Fragment>
 
   <header class="site-header" slot="header" data-rec="R-002,R-004">
     <div class="container site-header__row">
       <a class="brand" href="#top" aria-label="Київгорритуал — на початок сторінки">
-        <img src="/logo.svg" width="1112" height="1089" alt="" class="brand__logo" />
+        <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}logo.svg`} width="1112" height="1089" alt="" class="brand__logo" />
         <span class="brand__name" data-rec="R-009">Київгорритуал</span>
       </a>
       <nav class="nav-desktop" aria-label="Розділи сторінки">
